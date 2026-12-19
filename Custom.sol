@@ -19,11 +19,14 @@ library ValidationLibrary {
    } 
 }
 contract TestValidate {
-    function test(uint num) public pure  returns(bool) {
-        return ValidationLibrary.isEven(num);
+
+    using ValidationLibrary for uint;
+
+    function test(uint num) public pure returns(bool) {
+        return num.isEven();
     }
     function test1(uint num1, uint num2) public pure returns(bool) {
-        return ValidationLibrary.isGreater(num1, num2);
+        return num1.isGreater(num2);
     }
     function test2 (uint num) public pure returns(bool){
         return ValidationLibrary.isPositve(num);
