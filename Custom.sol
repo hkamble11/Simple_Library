@@ -4,7 +4,7 @@ pragma solidity ^0.8.26;
 library ValidationLibrary {
    
    function isPositve(uint number) internal pure returns(bool) {
-        return number % 2 != 0;
+        return number > 0;
    }
 
    function isEven(uint even) internal pure returns(bool) {
