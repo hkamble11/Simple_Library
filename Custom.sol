@@ -17,10 +17,20 @@ library ValidationLibrary {
             return false;
         }
    } 
+   
+   //
+   function theString(string memory _da) internal pure returns(string memory) {
+        return _da;
+   }
 }
 contract TestValidate {
 
     using ValidationLibrary for uint;
+    using ValidationLibrary for string;
+
+    function tess(string memory _d) pure public returns(string memory) {
+        return _d.theString();
+    }
 
     function test(uint num) public pure returns(bool) {
         return num.isEven();
